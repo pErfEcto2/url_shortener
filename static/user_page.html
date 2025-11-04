@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener - Dashboard</title>
+    <link rel="stylesheet" href="/static/css/tacit-css.min.css">
+    <script src="/static/js/htmx.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <button onclick="logout()" style="float: right;">Log Out</button>
+        </nav>
+    </header>
+
+    <main style="max-width: 800px; margin: 2rem auto; padding: 0 1rem;">
+        <section>
+            <h2>Shorten a URL</h2>
+            <form hx-post="/shorten" hx-target="#shortened-url-result" hx-swap="innerHTML">
+                <div>
+                    <label for="original-url">Enter URL to shorten:</label>
+                    <input 
+                        type="url" 
+                        id="original-url" 
+                        name="original_url" 
+                        placeholder="https://example.com/very-long-url-path" 
+                        required
+                        style="width: 100%; margin: 0.5rem 0;"
+                    >
+                </div>
+                <button type="submit">Shorten URL</button>
+            </form>
+
+            <div id="shortened-url-result" style="margin-top: 1rem;"></div>
+        </section>
+
+        <section style="margin-top: 2rem;">
+            <!-- <h2>Your Shortened URLs</h2> -->
+            <!-- user's shortened urls -->
+        </section>
+    </main>
+    <script>
+        function logout() {
+            localStorage.removeItem('auth_token');
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>

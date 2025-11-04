@@ -5,20 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link rel="stylesheet" href="static/css/tacit-css.min.css"/>
+    <script src="/static/js/htmx.min.js"></script>
 </head>
 <body>
-    <h1>Welcome to the URL Shortener</h1>
-    
-    <div>
-        <a href="/signup" class="button-class" style="background-color: navy; color: white; padding: 7px 10px;">Sign Up</a>
-        <a href="/login" class="button-class" style="background-color: navy; color: white; padding: 7px 10px;">Login</a>
-    </div>
+    <section>
+        <h1>Welcome to the URL Shortener</h1>
+        
+        <div>
+            <a href="/signup" class="button-class" style="background-color: navy; color: white; padding: 7px 10px;">Sign Up</a>
+            <a href="/login" class="button-class" style="background-color: navy; color: white; padding: 7px 10px;">Login</a>
+        </div>
+    </section>
 
-    <div>
-        <h3>Enter URL to Shorten:</h3>
-        <input type="text" id="urlToShorten" placeholder="Enter URL here">
-        <button hx-post="/shorten" hx-vals="{'url': document.getElementById('urlToShorten').value}" hx-target="#content">Shorten</button>
-    </div>
+        <section>
+            <h2>Shorten a URL</h2>
+            <form hx-post="/shorten" hx-target="#shortened-url-result" hx-swap="innerHTML">
+                <div>
+                    <input 
+                        type="url" 
+                        id="original-url" 
+                        name="original_url" 
+                        placeholder="https://example.com/very-long-url-path" 
+                        required
+                        style="width: 100%; margin: 0.5rem 0;"
+                    >
+                </div>
+                <button type="submit">Shorten URL</button>
+            </form>
+
+            <div id="shortened-url-result" style="margin-top: 1rem;">
+                <!-- shortened-url-result -->
+            </div>
+        </section>
 </body>
 </html>
 
